@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Conto de Fadas 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital,wght@0,400;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-ouro: #d4a373;
+            --cor-pergaminho: #fefae0;
+            --cor-texto: #606c38;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Lora', serif;
+            background-color: var(--cor-pergaminho);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        .capa {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://i.postimg.cc/vgcJc5gT/IMG-20260117-201844-244.webp');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            border-bottom: 5px solid var(--cor-ouro);
+        }
+
+        .capa h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .dedicatoria {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .livro {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            box-shadow: 0 0 40px rgba(0,0,0,0.05);
+            border-radius: 10px;
+        }
+
+        .capitulo { text-align: center; margin-bottom: 40px; }
+        .capitulo h2 { font-family: 'Dancing Script', cursive; color: var(--cor-ouro); font-size: 2.2rem; }
+        
+        .foto-ilustracao {
+            width: 100%;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid #eee;
+        }
+
+        .secao-interativa { margin-top: 40px; text-align: center; }
+        .grid-botoes { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 20px; }
+        
+        .btn-pergaminho {
+            padding: 18px;
+            border: 1px solid var(--cor-ouro);
+            background: #fffaf0;
+            color: var(--cor-texto);
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Lora', serif;
+            font-style: italic;
+            transition: 0.3s;
+        }
+
+        .btn-pergaminho:hover { background: var(--cor-ouro); color: white; }
+
+        .mensagem-secreta {
+            display: none;
+            padding: 20px;
+            background: #fdfaf9;
+            border-radius: 15px;
+            margin-top: 10px;
+            border: 1px dashed var(--cor-ouro);
+            font-size: 1rem;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .spotify-container { margin-top: 40px; border-radius: 12px; overflow: hidden; }
+
+        .magic-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: fly 3s linear forwards;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body onclick="createMagic(event)">
+
+    <section class="capa">
+        <p class="dedicatoria">De Jheniffer para o amor da minha vida</p>
+        <h1>Era uma vez...</h1>
+        <p>A nossa história de amor 🤍</p>
+    </section>
+
+    <div class="livro">
+        <div class="capitulo">
+            <h2>O Início do Nosso Conto</h2>
+            <p>Em um mundo tão grande, nossos caminhos se cruzaram e, desde então, cada dia ganhou uma cor nova. Você não é apenas o meu amor, é o meu melhor amigo e o príncipe que eu sempre sonhei em ter ao meu lado.</p>
+        </div>
+
+        <img src="https://i.postimg.cc/jwLpLywT/IMG-20260117-WA0493-2.jpg" class="foto-ilustracao">
+
+        <div class="capitulo">
+            <h2>Nossa Jornada</h2>
+            <p>Nossa história está sendo escrita com paciência, carinho e muitos momentos inesquecíveis. Que a gente continue sendo um o porto seguro do outro, transformando a realidade em um conto de fadas real.</p>
+        </div>
+
+        <div class="secao-interativa">
+            <h3 style="font-family: 'Dancing Script'; font-size: 2rem; color: var(--cor-ouro);">Cartas para você ler... ✨</h3>
+            
+            <div class="grid-botoes">
+                <button class="btn-pergaminho" onclick="toggle('triste')">📜 Quando você estiver triste</button>
+                <div id="triste" class="mensagem-secreta">Meu amor, lembre-se que dias ruins passam, mas o meu amor por você é eterno. Estou aqui para segurar sua mão e te lembrar o quanto você é incrível. Sorria para mim! 🤍</div>
+
+                <button class="btn-pergaminho" onclick="toggle('saudade')">📜 Quando você tiver com saudades</button>
+                <div id="saudade" class="mensagem-secreta">A saudade só prova o tamanho do que sentimos. Fecha os olhos e sente o meu abraço... logo estaremos juntos novamente para criar mais memórias lindas. 🫂</div>
+
+                <button class="btn-pergaminho" onclick="toggle('cansado')">📜 Quando você tiver cansado</button>
+                <div id="cansado" class="mensagem-secreta">Você luta tanto todos os dias e eu tenho muito orgulho de você. Agora, deixa o mundo lá fora e descansa no meu carinho. Você merece todo o descanso do mundo. 😴</div>
+            </div>
+        </div>
+
+        <div class="spotify-container">
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/5v6pU3D0YwHlXo499uM9zH" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <p style="text-align: center; font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--cor-ouro); margin-top: 50px;">
+            Te amo hoje e para sempre, Flavio.
+        </p>
+    </div>
+
+    <script>
+        function toggle(id) {
+            const el = document.getElementById(id);
+            const isVisible = el.style.display === 'block';
+            document.querySelectorAll('.mensagem-secreta').forEach(m => m.style.display = 'none');
+            el.style.display = isVisible ? 'none' : 'block';
+        }
+
+        function createMagic(e) {
+            const heart = document.createElement("div");
+            heart.innerHTML = "✨❤️";
+            heart.className = "magic-heart";
+            heart.style.left = e.clientX + "px";
+            heart.style.top = e.clientY + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
